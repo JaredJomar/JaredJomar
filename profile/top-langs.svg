@@ -160,7 +160,7 @@
           data-testid="lang-progress"
           x="0.00"
           y="0"
-          width="199.70"
+          width="199.87"
           height="8"
           fill="#3572A5"
         />
@@ -168,9 +168,9 @@
         <rect
           mask="url(#rect-mask)"
           data-testid="lang-progress"
-          x="199.70"
+          x="199.87"
           y="0"
-          width="56.27"
+          width="55.90"
           height="8"
           fill="#A97BFF"
         />
@@ -178,9 +178,9 @@
         <rect
           mask="url(#rect-mask)"
           data-testid="lang-progress"
-          x="255.97"
+          x="255.77"
           y="0"
-          width="51.18"
+          width="52.10"
           height="8"
           fill="#3178c6"
         />
@@ -188,9 +188,9 @@
         <rect
           mask="url(#rect-mask)"
           data-testid="lang-progress"
-          x="307.15"
+          x="307.86"
           y="0"
-          width="39.22"
+          width="39.19"
           height="8"
           fill="#f1e05a"
         />
@@ -198,9 +198,9 @@
         <rect
           mask="url(#rect-mask)"
           data-testid="lang-progress"
-          x="346.37"
+          x="347.05"
           y="0"
-          width="28.00"
+          width="27.81"
           height="8"
           fill="#012456"
         />
@@ -208,9 +208,9 @@
         <rect
           mask="url(#rect-mask)"
           data-testid="lang-progress"
-          x="374.37"
+          x="374.86"
           y="0"
-          width="19.75"
+          width="19.62"
           height="8"
           fill="#b07219"
         />
@@ -218,9 +218,9 @@
         <rect
           mask="url(#rect-mask)"
           data-testid="lang-progress"
-          x="394.11"
+          x="394.48"
           y="0"
-          width="18.78"
+          width="18.66"
           height="8"
           fill="#e34c26"
         />
@@ -228,9 +228,9 @@
         <rect
           mask="url(#rect-mask)"
           data-testid="lang-progress"
-          x="412.89"
+          x="413.14"
           y="0"
-          width="17.55"
+          width="17.43"
           height="8"
           fill="#f34b7d"
         />
@@ -238,9 +238,9 @@
         <rect
           mask="url(#rect-mask)"
           data-testid="lang-progress"
-          x="430.44"
+          x="430.57"
           y="0"
-          width="10.45"
+          width="10.39"
           height="8"
           fill="#427819"
         />
@@ -248,9 +248,9 @@
         <rect
           mask="url(#rect-mask)"
           data-testid="lang-progress"
-          x="440.89"
+          x="440.95"
           y="0"
-          width="19.11"
+          width="19.05"
           height="8"
           fill="#b2b7f8"
         />
@@ -260,52 +260,52 @@
     <g transform="translate(0, 0)"><g transform="translate(0, 0)">
     <g class="stagger" style="animation-delay: 450ms">
       <circle cx="5" cy="6" r="5" fill="#3572A5" />
-      <text data-testid="lang-name" x="15" y="10" class="lang-name">Python 44.38%</text>
+      <text data-testid="lang-name" x="15" y="10" class="lang-name">Python 44.41%</text>
     </g>
   </g><g transform="translate(0, 25)">
     <g class="stagger" style="animation-delay: 600ms">
       <circle cx="5" cy="6" r="5" fill="#A97BFF" />
-      <text data-testid="lang-name" x="15" y="10" class="lang-name">Kotlin 12.50%</text>
+      <text data-testid="lang-name" x="15" y="10" class="lang-name">Kotlin 12.42%</text>
     </g>
   </g><g transform="translate(0, 50)">
     <g class="stagger" style="animation-delay: 750ms">
       <circle cx="5" cy="6" r="5" fill="#3178c6" />
-      <text data-testid="lang-name" x="15" y="10" class="lang-name">TypeScript 11.37%</text>
+      <text data-testid="lang-name" x="15" y="10" class="lang-name">TypeScript 11.58%</text>
     </g>
   </g><g transform="translate(0, 75)">
     <g class="stagger" style="animation-delay: 900ms">
       <circle cx="5" cy="6" r="5" fill="#f1e05a" />
-      <text data-testid="lang-name" x="15" y="10" class="lang-name">JavaScript 8.72%</text>
+      <text data-testid="lang-name" x="15" y="10" class="lang-name">JavaScript 8.71%</text>
     </g>
   </g><g transform="translate(0, 100)">
     <g class="stagger" style="animation-delay: 1050ms">
       <circle cx="5" cy="6" r="5" fill="#012456" />
-      <text data-testid="lang-name" x="15" y="10" class="lang-name">PowerShell 6.22%</text>
+      <text data-testid="lang-name" x="15" y="10" class="lang-name">PowerShell 6.18%</text>
     </g>
   </g></g><g transform="translate(150, 0)"><g transform="translate(0, 0)">
     <g class="stagger" style="animation-delay: 1200ms">
       <circle cx="5" cy="6" r="5" fill="#b07219" />
-      <text data-testid="lang-name" x="15" y="10" class="lang-name">Java 4.39%</text>
+      <text data-testid="lang-name" x="15" y="10" class="lang-name">Java 4.36%</text>
     </g>
   </g><g transform="translate(0, 25)">
     <g class="stagger" style="animation-delay: 1350ms">
       <circle cx="5" cy="6" r="5" fill="#e34c26" />
-      <text data-testid="lang-name" x="15" y="10" class="lang-name">HTML 4.17%</text>
+      <text data-testid="lang-name" x="15" y="10" class="lang-name">HTML 4.15%</text>
     </g>
   </g><g transform="translate(0, 50)">
     <g class="stagger" style="animation-delay: 1500ms">
       <circle cx="5" cy="6" r="5" fill="#f34b7d" />
-      <text data-testid="lang-name" x="15" y="10" class="lang-name">C++ 3.90%</text>
+      <text data-testid="lang-name" x="15" y="10" class="lang-name">C++ 3.87%</text>
     </g>
   </g><g transform="translate(0, 75)">
     <g class="stagger" style="animation-delay: 1650ms">
       <circle cx="5" cy="6" r="5" fill="#427819" />
-      <text data-testid="lang-name" x="15" y="10" class="lang-name">Makefile 2.32%</text>
+      <text data-testid="lang-name" x="15" y="10" class="lang-name">Makefile 2.31%</text>
     </g>
   </g><g transform="translate(0, 100)">
     <g class="stagger" style="animation-delay: 1800ms">
       <circle cx="5" cy="6" r="5" fill="#b2b7f8" />
-      <text data-testid="lang-name" x="15" y="10" class="lang-name">Verilog 2.02%</text>
+      <text data-testid="lang-name" x="15" y="10" class="lang-name">Verilog 2.01%</text>
     </g>
   </g></g>
   </g>
