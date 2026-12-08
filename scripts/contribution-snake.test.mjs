@@ -28,8 +28,8 @@ test('both palettes keep the whole animated stroke within a transparent canvas',
       assert.ok(y - radius >= 0 && y + radius <= height);
     }
     assert.equal((svg.match(/<animate attributeName="visibility"/g) ?? []).length, 1);
-    assert.match(svg, /stroke-dashoffset/);
-    assert.match(svg, /prefers-reduced-motion/);
+    assert.match(svg, /<animate attributeName="stroke-dashoffset" from="64" to="-5760"[^>]*repeatCount="indefinite"/);
+    assert.doesNotMatch(svg, /stroke-dashoffset\s*:[^;}]*!important/);
   }
   assert.notEqual(renderSnake(weeks, 'light'), renderSnake(weeks, 'dark'));
 });

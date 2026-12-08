@@ -42,7 +42,7 @@ export function renderSnake(weeks, theme) {
     empty.push(`<rect ${box}/>`);
     if (level > 0) {
       const eatenAt = (Math.max(0.01, index) / route.length).toFixed(6);
-      dots.push(`<rect ${box} class="day" fill="${colors[level]}"><animate attributeName="visibility" values="visible;hidden;visible" keyTimes="0;${eatenAt};1" calcMode="discrete" dur="${duration}s" repeatCount="indefinite"/></rect>`);
+      dots.push(`<rect ${box} fill="${colors[level]}"><animate attributeName="visibility" values="visible;hidden;visible" keyTimes="0;${eatenAt};1" calcMode="discrete" dur="${duration}s" repeatCount="indefinite"/></rect>`);
     }
   }
 
@@ -51,10 +51,9 @@ export function renderSnake(weeks, theme) {
   const snakeColor = theme === 'dark' ? '#bd93f9' : '#8250df';
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" role="img">
 <title>GitHub contribution snake</title>
-<style>@media (prefers-reduced-motion:reduce){.snake{stroke-dashoffset:0!important}.day{visibility:visible!important}}</style>
 <g fill="${colors[0]}">${empty.join('')}</g>
 ${dots.join('\n')}
-<path d="${path}" class="snake" fill="none" stroke="${snakeColor}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="${snakeLength} ${length - snakeLength}" stroke-dashoffset="${snakeLength}">
+<path d="${path}" fill="none" stroke="${snakeColor}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="${snakeLength} ${length - snakeLength}" stroke-dashoffset="${snakeLength}">
   <animate attributeName="stroke-dashoffset" from="${snakeLength}" to="${snakeLength - length}" dur="${duration}s" repeatCount="indefinite"/>
 </path>
 </svg>\n`;
