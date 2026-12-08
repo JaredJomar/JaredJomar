@@ -82,6 +82,7 @@
 <rect x="386" y="18" width="12" height="12" rx="2" fill="#0e4429"><animate attributeName="visibility" values="visible;hidden;visible" keyTimes="0;0.398352;1" calcMode="discrete" dur="32s" repeatCount="indefinite"/></rect>
 <rect x="386" y="34" width="12" height="12" rx="2" fill="#0e4429"><animate attributeName="visibility" values="visible;hidden;visible" keyTimes="0;0.401099;1" calcMode="discrete" dur="32s" repeatCount="indefinite"/></rect>
 <rect x="386" y="50" width="12" height="12" rx="2" fill="#0e4429"><animate attributeName="visibility" values="visible;hidden;visible" keyTimes="0;0.403846;1" calcMode="discrete" dur="32s" repeatCount="indefinite"/></rect>
+<rect x="386" y="66" width="12" height="12" rx="2" fill="#0e4429"><animate attributeName="visibility" values="visible;hidden;visible" keyTimes="0;0.406593;1" calcMode="discrete" dur="32s" repeatCount="indefinite"/></rect>
 <rect x="386" y="82" width="12" height="12" rx="2" fill="#0e4429"><animate attributeName="visibility" values="visible;hidden;visible" keyTimes="0;0.409341;1" calcMode="discrete" dur="32s" repeatCount="indefinite"/></rect>
 <rect x="402" y="98" width="12" height="12" rx="2" fill="#0e4429"><animate attributeName="visibility" values="visible;hidden;visible" keyTimes="0;0.414835;1" calcMode="discrete" dur="32s" repeatCount="indefinite"/></rect>
 <rect x="418" y="34" width="12" height="12" rx="2" fill="#0e4429"><animate attributeName="visibility" values="visible;hidden;visible" keyTimes="0;0.434066;1" calcMode="discrete" dur="32s" repeatCount="indefinite"/></rect>
@@ -92,7 +93,6 @@
 <rect x="482" y="98" width="12" height="12" rx="2" fill="#0e4429"><animate attributeName="visibility" values="visible;hidden;visible" keyTimes="0;0.510989;1" calcMode="discrete" dur="32s" repeatCount="indefinite"/></rect>
 <rect x="498" y="66" width="12" height="12" rx="2" fill="#0e4429"><animate attributeName="visibility" values="visible;hidden;visible" keyTimes="0;0.519231;1" calcMode="discrete" dur="32s" repeatCount="indefinite"/></rect>
 <rect x="498" y="50" width="12" height="12" rx="2" fill="#0e4429"><animate attributeName="visibility" values="visible;hidden;visible" keyTimes="0;0.521978;1" calcMode="discrete" dur="32s" repeatCount="indefinite"/></rect>
-<rect x="498" y="34" width="12" height="12" rx="2" fill="#0e4429"><animate attributeName="visibility" values="visible;hidden;visible" keyTimes="0;0.524725;1" calcMode="discrete" dur="32s" repeatCount="indefinite"/></rect>
 <rect x="498" y="18" width="12" height="12" rx="2" fill="#0e4429"><animate attributeName="visibility" values="visible;hidden;visible" keyTimes="0;0.527473;1" calcMode="discrete" dur="32s" repeatCount="indefinite"/></rect>
 <rect x="562" y="98" width="12" height="12" rx="2" fill="#0e4429"><animate attributeName="visibility" values="visible;hidden;visible" keyTimes="0;0.579670;1" calcMode="discrete" dur="32s" repeatCount="indefinite"/></rect>
 <rect x="562" y="82" width="12" height="12" rx="2" fill="#0e4429"><animate attributeName="visibility" values="visible;hidden;visible" keyTimes="0;0.582418;1" calcMode="discrete" dur="32s" repeatCount="indefinite"/></rect>
@@ -125,6 +125,7 @@
 <rect x="706" y="34" width="12" height="12" rx="2" fill="#0e4429"><animate attributeName="visibility" values="visible;hidden;visible" keyTimes="0;0.730769;1" calcMode="discrete" dur="32s" repeatCount="indefinite"/></rect>
 <rect x="706" y="66" width="12" height="12" rx="2" fill="#0e4429"><animate attributeName="visibility" values="visible;hidden;visible" keyTimes="0;0.736264;1" calcMode="discrete" dur="32s" repeatCount="indefinite"/></rect>
 <rect x="706" y="82" width="12" height="12" rx="2" fill="#006d32"><animate attributeName="visibility" values="visible;hidden;visible" keyTimes="0;0.739011;1" calcMode="discrete" dur="32s" repeatCount="indefinite"/></rect>
+<rect x="706" y="98" width="12" height="12" rx="2" fill="#0e4429"><animate attributeName="visibility" values="visible;hidden;visible" keyTimes="0;0.741758;1" calcMode="discrete" dur="32s" repeatCount="indefinite"/></rect>
 <rect x="722" y="98" width="12" height="12" rx="2" fill="#0e4429"><animate attributeName="visibility" values="visible;hidden;visible" keyTimes="0;0.744505;1" calcMode="discrete" dur="32s" repeatCount="indefinite"/></rect>
 <rect x="722" y="82" width="12" height="12" rx="2" fill="#0e4429"><animate attributeName="visibility" values="visible;hidden;visible" keyTimes="0;0.747253;1" calcMode="discrete" dur="32s" repeatCount="indefinite"/></rect>
 <rect x="722" y="66" width="12" height="12" rx="2" fill="#0e4429"><animate attributeName="visibility" values="visible;hidden;visible" keyTimes="0;0.750000;1" calcMode="discrete" dur="32s" repeatCount="indefinite"/></rect>
@@ -172,6 +173,7 @@
 <rect x="722" y="2" width="12" height="12" rx="2" fill="#0e4429"><animate attributeName="visibility" values="visible;hidden;visible" keyTimes="0;0.876374;1" calcMode="discrete" dur="32s" repeatCount="indefinite"/></rect>
 <rect x="706" y="2" width="12" height="12" rx="2" fill="#0e4429"><animate attributeName="visibility" values="visible;hidden;visible" keyTimes="0;0.879121;1" calcMode="discrete" dur="32s" repeatCount="indefinite"/></rect>
 <rect x="690" y="2" width="12" height="12" rx="2" fill="#0e4429"><animate attributeName="visibility" values="visible;hidden;visible" keyTimes="0;0.881868;1" calcMode="discrete" dur="32s" repeatCount="indefinite"/></rect>
+<rect x="658" y="2" width="12" height="12" rx="2" fill="#0e4429"><animate attributeName="visibility" values="visible;hidden;visible" keyTimes="0;0.887363;1" calcMode="discrete" dur="32s" repeatCount="indefinite"/></rect>
 <rect x="610" y="2" width="12" height="12" rx="2" fill="#0e4429"><animate attributeName="visibility" values="visible;hidden;visible" keyTimes="0;0.895604;1" calcMode="discrete" dur="32s" repeatCount="indefinite"/></rect>
 <rect x="402" y="2" width="12" height="12" rx="2" fill="#0e4429"><animate attributeName="visibility" values="visible;hidden;visible" keyTimes="0;0.931319;1" calcMode="discrete" dur="32s" repeatCount="indefinite"/></rect>
 <rect x="386" y="2" width="12" height="12" rx="2" fill="#0e4429"><animate attributeName="visibility" values="visible;hidden;visible" keyTimes="0;0.934066;1" calcMode="discrete" dur="32s" repeatCount="indefinite"/></rect>
