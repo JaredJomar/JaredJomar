@@ -7,6 +7,7 @@ on:
   push:
     paths:
       - ".github/workflows/update-profile-cards.yml"
+      - "scripts/contribution-snake*.mjs"
 
 permissions:
   contents: read
@@ -60,13 +61,15 @@ jobs:
           version: v1.0.0
 
       - name: Generate contribution snake
-        uses: Platane/snk@d8f6715049803e982ee5ff501b6b9b7d5deeb09b
-        with:
-          github_user_name: JaredJomar
-          github_token: ${{ secrets.PROFILE_STATS_TOKEN }}
-          outputs: |
-            profile/github-contribution-grid-snake.gif
-            profile/github-contribution-grid-snake-dark.gif?palette=github-dark
+        env:
+          GH_TOKEN: ${{ secrets.PROFILE_STATS_TOKEN }}
+          PROFILE_OWNER: ${{ github.repository_owner }}
+        run: |
+          node --test scripts/contribution-snake.test.mjs
+          gh api graphql \
+            -f 'query=query($login:String!) { user(login:$login) { contributionsCollection { contributionCalendar { weeks { contributionDays { weekday contributionLevel } } } } } }' \
+            -f "login=$PROFILE_OWNER" > "$RUNNER_TEMP/contribution-calendar.json"
+          node scripts/contribution-snake.mjs "$RUNNER_TEMP/contribution-calendar.json" profile
 
       - name: Generate 3D contribution calendar
         uses: yoshi389111/github-profile-3d-contrib@0.7.1
@@ -93,7 +96,6 @@ jobs:
           name: profile-cards
           path: |
             profile/*.svg
-            profile/*.gif
 
   publish:
     needs: generate
@@ -114,7 +116,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add profile/*.svg profile/*.gif
+          git add profile/*.svg
           if git diff --cached --quiet; then
             echo "Profile cards are already up to date."
             exit 0
