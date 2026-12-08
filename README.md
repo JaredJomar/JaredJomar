@@ -252,8 +252,8 @@
 ### 🐍 Contribution Snake
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./profile/github-contribution-grid-snake-dark.svg" />
-  <img alt="GitHub contribution snake" src="./profile/github-contribution-grid-snake.svg" />
+  <source media="(prefers-color-scheme: dark)" srcset="./profile/contribution-snake-dark.svg" />
+  <img alt="GitHub contribution snake" src="./profile/contribution-snake.svg" />
 </picture>
 
 ---

@@ -66,6 +66,6 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   mkdirSync(outputDir, { recursive: true });
   for (const theme of Object.keys(palettes)) {
     const suffix = theme === 'dark' ? '-dark' : '';
-    writeFileSync(join(outputDir, `github-contribution-grid-snake${suffix}.svg`), renderSnake(calendar.weeks, theme));
+    writeFileSync(join(outputDir, `contribution-snake${suffix}.svg`), renderSnake(calendar.weeks, theme));
   }
 }
