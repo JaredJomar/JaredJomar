@@ -67,7 +67,7 @@ jobs:
         run: |
           node --test scripts/contribution-snake.test.mjs
           gh api graphql \
-            -f 'query=query($login:String!) { user(login:$login) { contributionsCollection { contributionCalendar { weeks { contributionDays { weekday contributionLevel } } } } } }' \
+            -f 'query=query($login:String!) { user(login:$login) { contributionsCollection { contributionCalendar { weeks { contributionDays { date weekday contributionLevel } } } } } }' \
             -f "login=$PROFILE_OWNER" > "$RUNNER_TEMP/contribution-calendar.json"
           node scripts/contribution-snake.mjs "$RUNNER_TEMP/contribution-calendar.json" profile
 

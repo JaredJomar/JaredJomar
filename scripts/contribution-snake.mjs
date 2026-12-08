@@ -11,14 +11,68 @@ const palettes = {
   dark: ['#161b22', '#0e4429', '#006d32', '#26a641', '#39d353'],
 };
 
-// Reserve the top row for the return trip. An even number of columns
-// lets the snake visit every cell and close the loop without leaving the board.
-export function buildRoute() {
-  const route = [[0, 0]];
-  for (let x = 0; x < columns; x++) {
-    for (let i = 1; i < rows; i++) route.push([x, x % 2 ? rows - i : i]);
+export function buildRoute(seed = 'contribution-snake') {
+  let state = 2166136261;
+  for (const char of seed) state = Math.imul(state ^ char.codePointAt(0), 16777619);
+  const pick = (count) => {
+    state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
+    return Math.floor(state / 2 ** 32 * count);
+  };
+  const links = Array.from({ length: columns * rows }, () => new Set());
+  const cell = (x, y) => y * columns + x;
+  const connect = (a, b) => { links[a].add(b); links[b].add(a); };
+  const disconnect = (a, b) => { links[a].delete(b); links[b].delete(a); };
+
+  // Start with a loop around each 2×2 block. Merge neighboring loops along
+  // a seeded spanning tree so the result stays one continuous cycle.
+  for (let y = 1; y < rows; y += 2) {
+    for (let x = 0; x < columns; x += 2) {
+      const [a, b, c, d] = [cell(x, y), cell(x + 1, y), cell(x, y + 1), cell(x + 1, y + 1)];
+      connect(a, b); connect(b, d); connect(d, c); connect(c, a);
+    }
   }
-  for (let x = columns - 1; x > 0; x--) route.push([x, 0]);
+  const visited = new Set();
+  function visit(x, y) {
+    visited.add(cell(x, y));
+    const neighbors = [
+      [x - 2, y, x, y, 0, 1], [x + 2, y, x + 1, y, 0, 1],
+      [x, y - 2, x, y, 1, 0], [x, y + 2, x, y + 1, 1, 0],
+    ];
+    while (neighbors.length) {
+      const [[nx, ny, ex, ey, dx, dy]] = neighbors.splice(pick(neighbors.length), 1);
+      if (nx < 0 || nx >= columns || ny < 1 || ny >= rows || visited.has(cell(nx, ny))) continue;
+      const a = cell(ex, ey);
+      const b = cell(ex + dx, ey + dy);
+      const across = (nx - x) / 2 + (ny - y) / 2 * columns;
+      disconnect(a, b);
+      disconnect(a + across, b + across);
+      connect(a, a + across);
+      connect(b, b + across);
+      visit(nx, ny);
+    }
+  }
+  visit(2 * pick(columns / 2), 1 + 2 * pick((rows - 1) / 2));
+
+  // Extend each top edge through the last unvisited row.
+  for (let x = 0; x < columns; x += 2) {
+    disconnect(cell(x, 1), cell(x + 1, 1));
+    connect(cell(x, 1), cell(x, 0));
+    connect(cell(x, 0), cell(x + 1, 0));
+    connect(cell(x + 1, 0), cell(x + 1, 1));
+  }
+
+  const route = [];
+  const start = pick(links.length);
+  let prev = -1;
+  let current = start;
+  for (let index = 0; index < links.length; index++) {
+    route.push([current % columns, Math.floor(current / columns)]);
+    const next = [...links[current]].find((neighbor) => neighbor !== prev);
+    if (next === undefined || (next === start) !== (index === links.length - 1)) {
+      throw new Error('Contribution snake route did not form a single loop');
+    }
+    [prev, current] = [current, next];
+  }
   return route;
 }
 
@@ -26,7 +80,7 @@ export function renderSnake(weeks, theme) {
   const colors = palettes[theme];
   const calendar = weeks.slice(-columns);
   const firstWeek = columns - calendar.length;
-  const route = buildRoute();
+  const route = buildRoute(calendar.at(-1)?.contributionDays.at(-1)?.date);
   const duration = 32;
   const length = route.length * step;
   const snakeLength = step * 4;
