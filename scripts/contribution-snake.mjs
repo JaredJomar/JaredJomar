@@ -5,13 +5,15 @@ import { pathToFileURL } from 'node:url';
 const columns = 52;
 const rows = 7;
 const step = 16;
+const lapCount = 12;
+const lapSeconds = 32;
 const levels = ['NONE', 'FIRST_QUARTILE', 'SECOND_QUARTILE', 'THIRD_QUARTILE', 'FOURTH_QUARTILE'];
 const palettes = {
   light: ['#ebedf0', '#9be9a8', '#40c463', '#30a14e', '#216e39'],
   dark: ['#161b22', '#0e4429', '#006d32', '#26a641', '#39d353'],
 };
 
-export function buildRoute(seed = 'contribution-snake') {
+export function buildRoute(seed = 'contribution-snake', startColumn) {
   let state = 2166136261;
   for (const char of seed) state = Math.imul(state ^ char.codePointAt(0), 16777619);
   const pick = (count) => {
@@ -62,12 +64,14 @@ export function buildRoute(seed = 'contribution-snake') {
   }
 
   const route = [];
-  const start = pick(links.length);
+  const start = startColumn ?? pick(links.length);
   let prev = -1;
   let current = start;
   for (let index = 0; index < links.length; index++) {
     route.push([current % columns, Math.floor(current / columns)]);
-    const next = [...links[current]].find((neighbor) => neighbor !== prev);
+    const next = index === 0 && startColumn !== undefined
+      ? startColumn + 1
+      : [...links[current]].find((neighbor) => neighbor !== prev);
     if (next === undefined || (next === start) !== (index === links.length - 1)) {
       throw new Error('Contribution snake route did not form a single loop');
     }
@@ -76,40 +80,59 @@ export function buildRoute(seed = 'contribution-snake') {
   return route;
 }
 
-export function renderSnake(weeks, theme) {
-  const colors = palettes[theme];
-  const calendar = weeks.slice(-columns);
-  const firstWeek = columns - calendar.length;
-  const route = buildRoute(calendar.at(-1)?.contributionDays.at(-1)?.date);
-  const duration = 32;
+function renderLap(route, contributionLevels, snakeColor, lap) {
   const length = route.length * step;
   const snakeLength = step * 4;
   const center = (position) => position * step + step / 2;
   const path = `M${route.map(([x, y]) => `${center(x)} ${center(y)}`).join('L')}Z`;
-  const empty = [];
   const dots = [];
-
   for (const [index, [x, y]] of route.entries()) {
+    const id = y * columns + x;
+    if (contributionLevels[id] <= 0) continue;
+    const eatenAt = (Math.max(0.01, index) / route.length).toFixed(6);
+    dots.push(`<use href="#day${id}"><animate attributeName="visibility" values="visible;hidden;visible" keyTimes="0;${eatenAt};1" calcMode="discrete" dur="${lapSeconds}s" repeatCount="indefinite"/></use>`);
+  }
+  const times = Array.from({ length: lapCount + 1 }, (_, i) => (i / lapCount).toFixed(6));
+  const opacity = times.map((_, i) => i % lapCount === lap ? 1 : 0);
+  return `<g opacity="${opacity[0]}" data-lap="${lap}">
+<animate attributeName="opacity" values="${opacity.join(';')}" keyTimes="${times.join(';')}" calcMode="discrete" dur="${lapCount * lapSeconds}s" repeatCount="indefinite"/>
+${dots.join('\n')}
+<path d="${path}" fill="none" stroke="${snakeColor}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="${snakeLength} ${length - snakeLength}" stroke-dashoffset="${snakeLength}">
+  <animate attributeName="stroke-dashoffset" from="${snakeLength}" to="${snakeLength - length}" dur="${lapSeconds}s" repeatCount="indefinite"/>
+</path>
+</g>`;
+}
+
+export function renderSnake(weeks, theme) {
+  const colors = palettes[theme];
+  const calendar = weeks.slice(-columns);
+  const firstWeek = columns - calendar.length;
+  const daySeed = calendar.at(-1)?.contributionDays.at(-1)?.date ?? 'contribution-snake';
+  const empty = [];
+  const definitions = [];
+  const contributionLevels = Array.from({ length: columns * rows }, (_, id) => {
+    const x = id % columns;
+    const y = Math.floor(id / columns);
     const day = calendar[x - firstWeek]?.contributionDays.find((entry) => entry.weekday === y);
     const level = levels.indexOf(day?.contributionLevel);
     const box = `x="${x * step + 2}" y="${y * step + 2}" width="12" height="12" rx="2"`;
     empty.push(`<rect ${box}/>`);
-    if (level > 0) {
-      const eatenAt = (Math.max(0.01, index) / route.length).toFixed(6);
-      dots.push(`<rect ${box} fill="${colors[level]}"><animate attributeName="visibility" values="visible;hidden;visible" keyTimes="0;${eatenAt};1" calcMode="discrete" dur="${duration}s" repeatCount="indefinite"/></rect>`);
-    }
-  }
+    if (level > 0) definitions.push(`<rect id="day${id}" ${box} fill="${colors[level]}"/>`);
+    return level;
+  });
 
   const width = columns * step;
   const height = rows * step;
   const snakeColor = theme === 'dark' ? '#bd93f9' : '#8250df';
+  const startColumn = (Number(daySeed.slice(-2)) || 0) % (columns / 2) * 2;
+  // GitHub renders this as an image, so precompute different routes per lap.
+  const laps = Array.from({ length: lapCount }, (_, lap) =>
+    renderLap(buildRoute(`${daySeed}:${lap}`, startColumn), contributionLevels, snakeColor, lap));
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" role="img">
 <title>GitHub contribution snake</title>
+<defs>${definitions.join('')}</defs>
 <g fill="${colors[0]}">${empty.join('')}</g>
-${dots.join('\n')}
-<path d="${path}" fill="none" stroke="${snakeColor}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="${snakeLength} ${length - snakeLength}" stroke-dashoffset="${snakeLength}">
-  <animate attributeName="stroke-dashoffset" from="${snakeLength}" to="${snakeLength - length}" dur="${duration}s" repeatCount="indefinite"/>
-</path>
+${laps.join('\n')}
 </svg>\n`;
 }
 
@@ -120,6 +143,6 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   mkdirSync(outputDir, { recursive: true });
   for (const theme of Object.keys(palettes)) {
     const suffix = theme === 'dark' ? '-dark' : '';
-    writeFileSync(join(outputDir, `contribution-snake${suffix}.svg`), renderSnake(calendar.weeks, theme));
+    writeFileSync(join(outputDir, `contribution-snake-laps${suffix}.svg`), renderSnake(calendar.weeks, theme));
   }
 }
