@@ -29,10 +29,6 @@
 - Research experience developing a Python control interface and Arduino back end for an RC robot with an AR-enabled headset  
 - Seeking entry-level Front-End Developer, Web Developer, and Software Developer opportunities  
 
-<a href="https://www.github.com/JaredJomar" target="_blank" rel="noreferrer">
-  <img src="https://img.shields.io/github/followers/JaredJomar?logo=github&style=for-the-badge&color=3382ed&labelColor=0f172a" style="width: 150px; height: auto;" />
-</a>
-
 ---
 
 ### 🌐 Connect with Me
