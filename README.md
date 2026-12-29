@@ -32,10 +32,6 @@
 <a href="https://www.github.com/JaredJomar" target="_blank" rel="noreferrer">
   <img src="https://img.shields.io/github/followers/JaredJomar?logo=github&style=for-the-badge&color=3382ed&labelColor=0f172a" style="width: 150px; height: auto;" />
 </a>
-<br>
-<a href="https://wakatime.com/@628ab87c-405a-4a29-8c87-079bc17f01c2" target="_blank" rel="noreferrer">
-  <img src="https://wakatime.com/badge/user/628ab87c-405a-4a29-8c87-079bc17f01c2.svg" style="width: 190px; height: auto;" />
-</a>
 
 ---
 
