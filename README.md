@@ -266,14 +266,6 @@
 
 ---
 
-### 📈 GitHub Metrics
-
-<p align="center">
-  <img src="./profile/metrics.svg" alt="GitHub metrics" />
-</p>
-
----
-
 <p align="center">
   <img src="https://komarev.com/ghpvc/?username=JaredJomar&label=Profile+views&color=3382ed&style=flat" alt="Profile views" />
 </p>

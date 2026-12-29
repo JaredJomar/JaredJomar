@@ -80,16 +80,6 @@ jobs:
       - name: Copy 3D calendar into profile folder
         run: cp profile-3d-contrib/profile-night-rainbow.svg profile/3d-contrib.svg
 
-      - name: Generate metrics infographic
-        uses: lowlighter/metrics@65836723097537a54cd8eb90f61839426b4266b6
-        with:
-          filename: profile/metrics.svg
-          token: ${{ secrets.PROFILE_STATS_TOKEN }}
-          output_action: none
-
-      - name: Copy metrics infographic into profile folder
-        run: sudo cp /metrics_renders/profile/metrics.svg profile/metrics.svg
-
       - name: Upload generated cards
         uses: actions/upload-artifact@v4
         with:
