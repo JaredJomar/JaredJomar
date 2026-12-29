@@ -42,15 +42,6 @@ jobs:
           theme: radical
           token: ${{ secrets.PROFILE_STATS_TOKEN }}
 
-      - name: Generate WakaTime card
-        uses: soulteary/github-readme-stats-action@ff8b194940a267831d546cc622df5687644ecc81
-        with:
-          card: wakatime
-          options: 'username=JaredJomar&layout=compact&langs_count=5&title_color=3382ed&text_color=ffffff&icon_color=3382ed&bg_color=0f172a&hide_border=true'
-          path: profile/wakatime.svg
-          token: ${{ secrets.GITHUB_TOKEN }}
-          version: v1.0.0
-
       - name: Generate top languages card
         uses: soulteary/github-readme-stats-action@ff8b194940a267831d546cc622df5687644ecc81
         with:

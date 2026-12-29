@@ -243,7 +243,6 @@
 </div>
 
 <div align="center">
-  <img width="49%" src="./profile/wakatime.svg" alt="WakaTime stats" />
   <img width="49%" src="./profile/top-langs.svg" alt="Top Languages" />
 </div>
 
